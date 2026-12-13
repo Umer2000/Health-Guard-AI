@@ -1,4 +1,4 @@
-# Consent Ledger
+# HealthGuard AI
 
 **Healthcare AI agents should have to ask. This is an MCP server that makes them, enforces the answer, and leaves a record nobody can quietly rewrite.**
 
