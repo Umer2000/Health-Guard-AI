@@ -1,0 +1,34 @@
+{
+  "unknown_action_risk": "high",
+  "limits": {"max_pending_per_agent": 5, "max_new_per_minute": 12, "approval_ttl_s": 900},
+  "actions": {
+    "ehr_search_providers":    {"risk": "low", "reversible": true, "title": "Search for providers"},
+    "ehr_read_document":       {"risk": "low", "reversible": true, "title": "Read a document"},
+    "ehr_book_appointment":    {"risk": "medium", "reversible": true, "grantable": true, "scope_key": "provider_id",
+                                "recipient_key": "provider_id", "title": "Book an appointment"},
+    "ehr_fetch_records":       {"risk": "high", "reversible": false, "recipient_key": "source_org",
+                                "fields_key": "categories", "title": "Get your records from another organization"},
+    "ehr_share_with_provider": {"risk": "high", "reversible": false, "recipient_key": "provider_id",
+                                "fields_key": "fields", "title": "Share your health data with a provider"}
+  },
+  "directory": {
+    "prov-204":     {"verified": true, "covered_entity": true},
+    "prov-377":     {"verified": true, "covered_entity": true},
+    "prov-512":     {"verified": true, "covered_entity": true},
+    "org-eastside": {"verified": true, "covered_entity": true},
+    "org-fitsync":  {"verified": true, "covered_entity": false}
+  },
+  "field_sensitivity": {
+    "allergies": "low",
+    "medications": "moderate", "lab_results": "moderate", "ecg": "moderate", "visit_notes": "moderate",
+    "insurance_id": "moderate", "heart_rate_history": "moderate", "sleep": "moderate",
+    "mental_health_notes": "high", "substance_use_history": "high", "location_history": "high"
+  },
+  "purposes": {
+    "cardiology_review":    {"label": "cardiology care",
+                             "allowed_fields": ["allergies", "medications", "lab_results", "ecg", "visit_notes", "heart_rate_history"]},
+    "arrhythmia_screening": {"label": "arrhythmia screening",
+                             "allowed_fields": ["heart_rate_history", "ecg", "medications"]},
+    "billing":              {"label": "billing", "allowed_fields": ["insurance_id"]}
+  }
+}

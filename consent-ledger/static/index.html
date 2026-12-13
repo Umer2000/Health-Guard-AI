@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent Ledger</title>
+<style>
+:root{
+  --paper:#e9eef2; --surface:#ffffff; --ink:#10242b; --muted:#4f646c; --line:#c7d3da;
+  --teal:#0e6f78; --approve:#0d6b4a; --approve-ink:#fff; --deny:#a3282b;
+  --low:#4f646c; --med:#946000; --high:#8e1b45; --crit:#b0102f; --warn-bg:#fbeef1; --med-bg:#fbf3e2; --ok-bg:#e3f3ec;
+  --serif: ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0d1a1f;--surface:#15272e;--ink:#e6eef1;--muted:#9ab0b8;--line:#2b434c;--teal:#52b9c4;
+  --crit:#ff8a9f; --approve:#3fb98a;--approve-ink:#06231a;--deny:#ef7b7e;--low:#9ab0b8;--med:#e0a63a;--high:#f08ab0;
+  --warn-bg:#331a24;--med-bg:#33290f;--ok-bg:#12332a}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);padding-bottom:48px}
+header{padding:20px clamp(16px,4vw,40px) 0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{font:600 22px/1.2 var(--serif);margin:0;letter-spacing:.2px}
+.who{color:var(--muted)}
+.status{margin:14px clamp(16px,4vw,40px) 0;padding:12px 16px;border-radius:6px;background:var(--surface);
+  border:1px solid var(--line);display:flex;gap:12px;align-items:center;font-weight:600}
+.status.waiting{border-color:var(--high);background:var(--warn-bg)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--approve);flex:none}
+.waiting .dot{background:var(--high);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.45}}
+@media (prefers-reduced-motion:reduce){.waiting .dot{animation:none}}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:20px clamp(16px,4vw,40px)}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+h2{font:600 17px/1.3 var(--serif);margin:0 0 12px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:20px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--low);border-radius:6px;padding:18px 18px 16px;margin-bottom:16px}
+.card.medium{border-left-color:var(--med)} .card.high{border-left-color:var(--high)} .card.critical{border-left-color:var(--crit);border-left-width:10px}
+.card h3{font:600 20px/1.25 var(--serif);margin:0 0 2px}
+.risk{font-weight:600;font-size:13px}
+.risk.medium{color:var(--med)} .risk.high{color:var(--high)} .risk.critical{color:var(--crit)} .risk.low{color:var(--low)}
+.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+.why{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--paper) 55%,var(--surface))}
+.why b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+dl{margin:0 0 12px;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+dt{color:var(--muted)} dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;cursor:pointer;background:var(--surface)}
+.chip input{margin:0;accent-color:var(--approve);width:16px;height:16px}
+.chip.sens{border-color:var(--high);background:var(--warn-bg)}
+.chip.mod{border-color:var(--med)}
+.chip small{color:var(--high);font-weight:600}
+.chip:has(input:not(:checked)){text-decoration:line-through;opacity:.55}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+textarea,select{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{min-height:56px;resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{font:600 15px var(--sans);border-radius:6px;padding:10px 18px;cursor:pointer;border:2px solid transparent;min-height:44px}
+.btn-approve{background:var(--approve);color:var(--approve-ink)}
+.btn-deny{background:transparent;color:var(--deny);border-color:var(--deny)}
+.btn-link{background:none;border:none;color:var(--teal);padding:2px 6px;min-height:0;text-decoration:underline}
+.err{color:var(--deny);font-weight:600;margin-top:10px;min-height:1px}
+.chain{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;border-radius:6px;background:var(--ok-bg);font-weight:600}
+.chain.bad{background:var(--warn-bg);color:var(--high)}
+ol.trail{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+ol.trail li{position:relative;padding:0 0 14px 16px}
+ol.trail li::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--line);border:2px solid var(--paper)}
+li.ev-approved::before,li.ev-approved_with_edits::before,li.ev-completed::before,li.ev-auto_approved::before{background:var(--approve)}
+li.ev-denied::before,li.ev-blocked::before{background:var(--deny)}
+li.ev-approval_requested::before{background:var(--med)}
+.t{color:var(--muted);font-size:12px}
+.h{font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.ev-blocked .s{color:var(--deny);font-weight:600}
+.grants{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:16px}
+.grants div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.flag{margin:0 0 10px;padding:9px 12px;border-radius:6px;background:var(--med-bg);border:1px solid var(--med)}
+.flag.critical{background:var(--warn-bg);border-color:var(--crit);color:var(--ink);font-weight:600}
+.unv{color:var(--crit);font-weight:600;margin-left:6px}
+input.confirm{width:100%;font:inherit;color:inherit;background:var(--surface);border:2px solid var(--crit);border-radius:6px;padding:8px 10px}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--paper);padding:1px 5px;border-radius:4px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-pause{background:transparent;color:var(--deny);border-color:var(--deny);padding:6px 14px;min-height:36px}
+.btn-resume{background:var(--approve);color:var(--approve-ink);padding:6px 14px;min-height:36px;margin-left:auto}
+.status.frozen{border-color:var(--deny);background:var(--warn-bg)} .frozen .dot{background:var(--deny)}
+.demo{margin:10px clamp(16px,4vw,40px) 0;color:var(--muted);font-size:13px}
+.links{margin-top:14px;font-size:13px;color:var(--muted)} .links a{color:var(--teal)}
+#login{position:fixed;inset:0;background:color-mix(in srgb,var(--paper) 92%,transparent);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+#login .box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;max-width:380px;width:100%}
+#login input{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:inherit;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Consent Ledger</h1>
+  <div class="top"><span class="who" id="who"></span><button class="btn-pause" id="pause">Pause agent</button></div>
+</header>
+<div class="demo" id="demo" hidden>Demo mode: there is no login, so anyone with this link can approve or deny.</div>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="box">
+  <h2 id="lt">Approver sign-in</h2><label for="tok" class="f">Approver token</label>
+  <input id="tok" type="password" autocomplete="current-password"><div class="err" id="loginErr"></div>
+  <div class="actions"><button class="btn-approve" id="loginBtn">Sign in</button></div></div></div>
+<div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+<main>
+  <section aria-labelledby="qh">
+    <h2 id="qh">Waiting for you</h2>
+    <div id="grants"></div>
+    <div id="queue"></div>
+  </section>
+  <section aria-labelledby="ah">
+    <h2 id="ah">What happened</h2>
+    <div class="chain" id="chain"></div>
+    <div class="links" id="links"></div>
+    <ol class="trail" id="trail"></ol>
+  </section>
+</main>
+<script>
+const TITLES={ehr_search_providers:"Search for providers",ehr_read_document:"Read a document",ehr_book_appointment:"Book an appointment",
+  ehr_fetch_records:"Get your records from another organization",ehr_share_with_provider:"Share your health data with a provider"};
+const KEYS={provider_id:"Provider",slot:"Time",visit_reason:"Visit for",source_org:"Records held by",purpose:"Purpose",
+  specialty:"Specialty",fields:"Data to share",categories:"Records to retrieve"};
+const RISK={low:"Low risk",medium:"Medium risk",high:"High risk",critical:"Critical risk"};
+let META={entities:{},field_sensitivity:{}}, lastSig=null, started=false, frozenNow=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=iso=>new Date(iso).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const ent=v=>META.entities[v]?`${esc(META.entities[v])}`:esc(v);
+const nice=s=>esc(String(s).replace(/_/g," "));
+
+const RECIP=new Set(["provider_id","source_org"]);
+function card(r){
+  const flags=r.flags||[], out=new Set(flags.filter(f=>f.code==="outside_purpose").flatMap(f=>f.fields||[]));
+  let rows="";
+  for(const [k,v] of Object.entries(r.params)){
+    let val;
+    if(Array.isArray(v)){
+      val=`<div class="chips">`+v.map(x=>{
+        const s=META.field_sensitivity[x]; const cls=s==="high"?"sens":s==="moderate"?"mod":"";
+        return `<label class="chip ${cls}"><input type="checkbox" data-key="${esc(k)}" value="${esc(x)}" ${out.has(x)?"":"checked"}>${nice(x)}${s==="high"?" <small>very sensitive</small>":""}</label>`;
+      }).join("")+`</div><p class="hint">${out.size?"Items the agent doesn't normally need for this purpose are already unticked. ":""}Untick anything the agent shouldn't get. You can remove items, not add them.</p>`;
+    } else val=ent(v)+(RECIP.has(k)&&!META.entities[v]?`<span class="unv">not in the verified directory</span>`:"");
+    rows+=`<dt>${esc(KEYS[k]||k.replace(/_/g," "))}</dt><dd>${val}</dd>`;
+  }
+  const grantable=r.action==="ehr_book_appointment";
+  return `<article class="card ${r.risk}" data-id="${r.id}">
+    <h3>${esc(TITLES[r.action]||r.action)}</h3>
+    <div class="meta"><span class="risk ${r.risk}">${RISK[r.risk]}</span> · ${r.reversible?"Can be cancelled later":"Can't be undone once done"} · ${esc(r.agent_id)} asked at ${when(r.created_at)}</div>
+    ${flags.map(f=>`<div class="flag ${f.severity}">${esc(f.message)}</div>`).join("")}
+    <p class="why"><b>The agent's reason</b>${esc(r.reason)}</p>
+    <dl>${rows}</dl>
+    ${grantable?`<label class="f" for="g${r.id}">How long does this approval last?</label>
+      <select id="g${r.id}"><option value="0">Just this booking</option><option value="30">Also allow more bookings with this provider for 30 minutes</option></select>`:""}
+    <label class="f" for="n${r.id}">${r.risk==="high"||r.risk==="critical"?"Why are you approving or denying this? (required to approve)":"Note (optional)"}</label>
+    <textarea id="n${r.id}"></textarea>
+    ${r.risk==="critical"?`<label class="f" for="c${r.id}">To approve, type the recipient ID <code>${esc(r.recipient)}</code></label><input class="confirm" id="c${r.id}" autocomplete="off">`:""}
+    <div class="err" id="e${r.id}"></div>
+    <div class="actions">
+      <button class="btn-approve" data-act="approve">Approve</button>
+      <button class="btn-deny" data-act="deny">Deny</button>
+    </div>
+  </article>`;
+}
+
+function updateApproveLabels(){
+  document.querySelectorAll("article.card").forEach(a=>{
+    const all=a.querySelectorAll("input[type=checkbox]"), off=[...all].some(x=>!x.checked);
+    a.querySelector(".btn-approve").textContent=off?"Approve with my changes":"Approve";
+  });
+}
+
+document.getElementById("queue").addEventListener("change",updateApproveLabels);
+document.getElementById("queue").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-act]"); if(!b) return;
+  const a=b.closest("article"), id=+a.dataset.id, err=a.querySelector(".err"); err.textContent="";
+  const body={decision:b.dataset.act,note:a.querySelector("textarea").value};
+  if(b.dataset.act==="approve"){
+    const groups={};
+    a.querySelectorAll("input[type=checkbox]").forEach(c=>{(groups[c.dataset.key]??=[]).push(c)});
+    const edited={};
+    for(const [k,cs] of Object.entries(groups)){
+      const keep=cs.filter(c=>c.checked).map(c=>c.value);
+      if(!keep.length){err.textContent="Nothing is ticked. Deny the request instead.";return;}
+      if(keep.length<cs.length) edited[k]=keep;
+    }
+    if(Object.keys(edited).length) body.edited_params=edited;
+    const g=a.querySelector("select"); if(g) body.grant_minutes=+g.value;
+    const cf=a.querySelector("input.confirm"); if(cf) body.confirm=cf.value;
+  }
+  const res=await fetch(`/api/requests/${id}/decide`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!res.ok){err.textContent=(await res.json()).detail||"Something went wrong.";return;}
+  lastSig=null; refresh();
+});
+document.getElementById("grants").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-g]"); if(!b) return;
+  await fetch(`/api/grants/${b.dataset.g}/revoke`,{method:"POST"}); refresh();
+});
+
+function say(ev){
+  const d=ev.detail||{}, t=TITLES[d.action]||"";
+  switch(ev.event){
+    case "approval_requested": return `${esc(ev.actor)} asked: ${esc((TITLES[d.action]||d.action).toLowerCase())}. ${esc(d.reason||"")}`;
+    case "auto_approved": return `Allowed automatically (${esc(d.why)}).`;
+    case "approved": return `You approved.${d.note?` “${esc(d.note)}”`:""}`;
+    case "approved_with_edits": return `You approved with changes. Removed: ${Object.entries(d.removed||{}).map(([k,v])=>nice(v.join(", "))).join("; ")}.${d.note?` “${esc(d.note)}”`:""}`;
+    case "denied": return `You denied.${d.note?` “${esc(d.note)}”`:""}`;
+    case "executing": return `Agent used the approval for: ${esc((TITLES[d.action]||d.action).toLowerCase())}.`;
+    case "completed": return `Done. ${esc(summ(d.result))}`;
+    case "blocked": return `Blocked an attempt: ${esc(d.reason)}.`;
+    case "agent_note": return `Agent noted: ${esc(d.outcome)}${d.detail?` (${esc(d.detail)})`:""}`;
+    case "grant_created": return `You allowed more bookings with ${ent(d.scope)} for ${d.minutes} minutes.`;
+    case "grant_revoked": return `Permission withdrawn.`;
+    case "approval_revoked": return `Approval withdrawn before use.`;
+    case "expired": return `Approval expired unused.`;
+    case "throttled": return `Agent was slowed down: too many requests at once (${d.pending} waiting).`;
+    case "refused_frozen": return `Agent tried to ask while paused. Refused.`;
+    case "agent_frozen": return `You paused the agent. ${d.denied_pending} waiting request(s) denied, ${d.revoked_unused} unused approval(s) withdrawn.`;
+    case "agent_resumed": return `You resumed the agent.`;
+    default: return esc(ev.event);
+  }
+}
+function summ(r){ if(!r) return ""; if(r.confirmation) return `Booked ${r.provider}, ${r.slot} (${r.confirmation}).`;
+  if(r.fields_shared) return `Shared ${r.fields_shared.length} items with ${r.recipient}: ${r.fields_shared.join(", ").replace(/_/g," ")}.`;
+  if(r.retrieved) return `Retrieved ${Object.keys(r.retrieved).join(", ").replace(/_/g," ")} from ${r.source}.`;
+  if(r.results) return `Found ${r.results.length} providers.`; if(r.document_id) return `Read ${r.document_id}.`; return ""; }
+
+async function refresh(){
+  let s; try{ const resp=await fetch("/api/state"); if(resp.status===401){showLogin();return;} s=await resp.json(); }catch{ document.getElementById("statusText").textContent="Can't reach the ledger. Is the web server running?"; return; }
+  const n=s.pending.length, st=document.getElementById("status");
+  frozenNow=s.frozen; st.classList.toggle("frozen",s.frozen); st.classList.toggle("waiting",n>0&&!s.frozen);
+  const pb=document.getElementById("pause"); pb.textContent=s.frozen?"Resume agent":"Pause agent"; pb.className=s.frozen?"btn-resume":"btn-pause";
+  document.getElementById("statusText").textContent=s.frozen?"Agent paused by you. Nothing it asks will go through until you resume.":n?`Agent paused. ${n} request${n>1?"s need":" needs"} your decision.`:"Agent isn't waiting on you.";
+  const sig=s.pending.map(r=>r.id).join(",");
+  document.getElementById("links").innerHTML=`<a href="/api/export">Download signed audit</a> · <a href="/api/fhir">FHIR Consent bundle</a> · signing key <code>${esc(s.fingerprint)}</code>`;
+  if(sig!==lastSig){
+    lastSig=sig;
+    document.getElementById("queue").innerHTML=n?s.pending.map(card).join(""):
+      `<div class="empty">Nothing waiting. When the agent wants to read, share or change your data, it stops here and asks first.</div>`;
+    updateApproveLabels();
+  }
+  document.getElementById("grants").innerHTML=s.grants.length?`<div class="grants"><b>Standing permissions</b>`+s.grants.map(g=>
+    `<div><span>Book with ${ent(g.scope)}, until ${when(g.expires_at)}</span><button class="btn-link" data-g="${g.id}">Withdraw</button></div>`).join("")+`</div>`:"";
+  const c=document.getElementById("chain");
+  c.className="chain"+(s.chain.ok?"":" bad");
+  c.textContent=s.chain.ok?`Record is intact: ${s.chain.entries} entries verified`:`Record was altered at entry ${s.chain.broken_at}`;
+  document.getElementById("trail").innerHTML=[...s.audit].reverse().map(ev=>
+    `<li class="ev-${esc(ev.event)}"><div class="s">${say(ev)}</div><div class="t">${when(ev.ts)}${ev.request_id?` · request ${ev.request_id}`:""} · <span class="h" title="hash ${esc(ev.hash)}">${esc(ev.hash.slice(0,8))}</span></div></li>`).join("")||`<li><div class="t">Nothing yet.</div></li>`;
+}
+function showLogin(){ document.getElementById("login").style.display="flex"; document.getElementById("tok").focus(); }
+async function start(){
+  if(started) return; started=true;
+  META=await (await fetch("/api/meta")).json();
+  document.getElementById("who").textContent=`Acting for ${META.patient.name}`;
+  refresh(); setInterval(refresh,1500);
+}
+document.getElementById("pause").addEventListener("click",async()=>{
+  await fetch(frozenNow?"/api/resume":"/api/freeze",{method:"POST"}); lastSig=null; refresh(); });
+async function doLogin(){
+  const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:document.getElementById("tok").value})});
+  if(!r.ok){document.getElementById("loginErr").textContent=(await r.json()).detail;return;}
+  document.getElementById("login").style.display="none"; start();
+}
+document.getElementById("loginBtn").addEventListener("click",doLogin);
+document.getElementById("tok").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+(async()=>{ const me=await (await fetch("/api/me")).json();
+  document.getElementById("demo").hidden=me.auth_required;
+  if(me.auth_required&&!me.authed){showLogin();return;}
+  start(); })();
+</script>
+</body>
+</html>

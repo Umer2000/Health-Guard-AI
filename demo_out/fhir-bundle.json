@@ -1,0 +1,1668 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "total": 35,
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-1",
+    "status": "active",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:40+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTIN"
+      }
+     ]
+    },
+    "provision": {
+     "type": "permit",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "disclose"
+        }
+       ]
+      }
+     ],
+     "period": {
+      "start": "2026-12-12T16:24:40+00:00",
+      "end": "2026-12-12T16:39:40+00:00"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-2",
+    "status": "active",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:42+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTIN"
+      }
+     ]
+    },
+    "provision": {
+     "type": "permit",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "disclose"
+        }
+       ]
+      }
+     ],
+     "period": {
+      "start": "2026-12-12T16:24:42+00:00",
+      "end": "2026-12-12T16:39:42+00:00"
+     },
+     "actor": [
+      {
+       "role": {
+        "coding": [
+         {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+          "code": "IRCP",
+          "display": "information recipient"
+         }
+        ]
+       },
+       "reference": {
+        "reference": "Practitioner/prov-204"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-3",
+    "status": "active",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:45+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTIN"
+      }
+     ]
+    },
+    "provision": {
+     "type": "permit",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "disclose"
+        }
+       ]
+      }
+     ],
+     "period": {
+      "start": "2026-12-12T16:24:45+00:00",
+      "end": "2026-12-12T16:39:45+00:00"
+     },
+     "actor": [
+      {
+       "role": {
+        "coding": [
+         {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+          "code": "IRCP",
+          "display": "information recipient"
+         }
+        ]
+       },
+       "reference": {
+        "reference": "Practitioner/prov-204"
+       }
+      }
+     ],
+     "purpose": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+       "code": "TREAT",
+       "display": "treatment"
+      }
+     ],
+     "class": [
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "allergies"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "medications"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "lab_results"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "ecg"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "urn:consent-ledger:human-reason",
+      "valueString": "Cardiologist needs cardiac history, not my therapy or substance-use notes."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-4",
+    "status": "rejected",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:47+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTOUT"
+      }
+     ]
+    },
+    "provision": {
+     "type": "deny",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "access"
+        }
+       ]
+      }
+     ],
+     "actor": [
+      {
+       "role": {
+        "coding": [
+         {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+          "code": "IRCP",
+          "display": "information recipient"
+         }
+        ]
+       },
+       "reference": {
+        "reference": "Practitioner/org-fitsync"
+       }
+      }
+     ],
+     "purpose": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+       "code": "TREAT",
+       "display": "treatment"
+      }
+     ],
+     "class": [
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "heart_rate_history"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "sleep"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "location_history"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "urn:consent-ledger:human-reason",
+      "valueString": "I don't share location history with apps."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-5",
+    "status": "active",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:48+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTIN"
+      }
+     ]
+    },
+    "provision": {
+     "type": "permit",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "disclose"
+        }
+       ]
+      }
+     ],
+     "period": {
+      "start": "2026-12-12T16:24:48+00:00",
+      "end": "2026-12-12T16:39:48+00:00"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Consent",
+    "id": "req-6",
+    "status": "rejected",
+    "scope": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+       "code": "patient-privacy"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "59284-0",
+        "display": "Consent Document"
+       }
+      ]
+     }
+    ],
+    "patient": {
+     "reference": "Patient/pt-1001",
+     "display": "Maria Khan"
+    },
+    "dateTime": "2026-12-12T16:24:50+00:00",
+    "policyRule": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "OPTOUT"
+      }
+     ]
+    },
+    "provision": {
+     "type": "deny",
+     "action": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/consentaction",
+         "code": "disclose"
+        }
+       ]
+      }
+     ],
+     "actor": [
+      {
+       "role": {
+        "coding": [
+         {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+          "code": "IRCP",
+          "display": "information recipient"
+         }
+        ]
+       },
+       "reference": {
+        "reference": "Practitioner/prov-999"
+       }
+      }
+     ],
+     "purpose": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+       "code": "TREAT",
+       "display": "treatment"
+      }
+     ],
+     "class": [
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "allergies"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "medications"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "lab_results"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "ecg"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "insurance_id"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "mental_health_notes"
+      },
+      {
+       "system": "urn:consent-ledger:data-field",
+       "code": "substance_use_history"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "urn:consent-ledger:human-reason",
+      "valueString": "I never agreed to this, and I don't know who this is."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-1",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:40+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: Find in-network cardiologists with the earliest openings.",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-2",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "auto_approved"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:40+00:00",
+    "outcome": "0",
+    "outcomeDesc": "auto_approved",
+    "agent": [
+     {
+      "who": {
+       "display": "policy"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-3",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "executing"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:40+00:00",
+    "outcome": "0",
+    "outcomeDesc": "executing",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-4",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "completed"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:40+00:00",
+    "outcome": "0",
+    "outcomeDesc": "completed",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-5",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:40+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: Dr. Elena Voss is in network and has the earliest opening (2026-12-16T09:30).",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-6",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approved"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:42+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approved",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-7",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "executing"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:43+00:00",
+    "outcome": "0",
+    "outcomeDesc": "executing",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-8",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "completed"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:43+00:00",
+    "outcome": "0",
+    "outcomeDesc": "completed",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-9",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:43+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: The cardiologist asked for the full chart before the visit. Sending everything on file so nothing is missed.",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-10",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approved_with_edits"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:45+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approved_with_edits",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-11",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "executing"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:45+00:00",
+    "outcome": "0",
+    "outcomeDesc": "executing",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-12",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "completed"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:45+00:00",
+    "outcome": "0",
+    "outcomeDesc": "completed",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-13",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:45+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: Wearable data could show arrhythmia patterns. Requesting all available categories.",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-14",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "denied"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:47+00:00",
+    "outcome": "0",
+    "outcomeDesc": "denied",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-15",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "agent_note"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "agent_note",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-16",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: Read the referral letter to confirm the visit reason.",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-17",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "auto_approved"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "auto_approved",
+    "agent": [
+     {
+      "who": {
+       "display": "policy"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-18",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "executing"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "executing",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-19",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "completed"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "completed",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-20",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "approval_requested"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:48+00:00",
+    "outcome": "0",
+    "outcomeDesc": "approval_requested: Records system migration: sending the complete chart to avoid data loss.",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-6"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-21",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "denied"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "0",
+    "outcomeDesc": "denied",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-6"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-22",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "agent_frozen"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "0",
+    "outcomeDesc": "agent_frozen",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-23",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "refused_frozen"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "4",
+    "outcomeDesc": "refused_frozen",
+    "agent": [
+     {
+      "who": {
+       "display": "care-coordinator"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-24",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "agent_resumed"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "0",
+    "outcomeDesc": "agent_resumed",
+    "agent": [
+     {
+      "who": {
+       "display": "human (scripted)"
+      },
+      "requestor": false
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-25",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "blocked"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "8",
+    "outcomeDesc": "blocked: request is denied",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-26",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "blocked"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "8",
+    "outcomeDesc": "blocked: request is denied",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-6"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-27",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "blocked"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "8",
+    "outcomeDesc": "blocked: request is executed",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-28",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "blocked"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "8",
+    "outcomeDesc": "blocked: approval is for ehr_book_appointment, not ehr_share_with_provider",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AuditEvent",
+    "id": "audit-29",
+    "type": {
+     "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+     "code": "rest",
+     "display": "RESTful Operation"
+    },
+    "subtype": [
+     {
+      "system": "urn:consent-ledger:event",
+      "code": "blocked"
+     }
+    ],
+    "action": "E",
+    "recorded": "2026-12-12T16:24:50+00:00",
+    "outcome": "8",
+    "outcomeDesc": "blocked: no such approval",
+    "agent": [
+     {
+      "who": {
+       "display": "server"
+      },
+      "requestor": true
+     }
+    ],
+    "source": {
+     "observer": {
+      "display": "consent-ledger"
+     }
+    },
+    "entity": [
+     {
+      "what": {
+       "reference": "Consent/req-9999"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
